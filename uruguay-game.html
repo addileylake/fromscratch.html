@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Can You Guess The City in Uruguay?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #1f2937;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 2rem;
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #4b5563;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .card {
+      background: #eef4ff;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #6b7280;
+      margin-bottom: 8px;
+    }
+
+    .hint {
+      font-size: 1.15rem;
+      line-height: 1.7;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      font-size: 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 12px 18px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    button:hover {
+      opacity: 0.92;
+    }
+
+    .submit-btn,
+    .next-btn,
+    .restart-btn {
+      background: #2563eb;
+      color: white;
+    }
+
+    .skip-btn {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .message {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 10px;
+      font-weight: bold;
+      line-height: 1.5;
+    }
+
+    .correct {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .incorrect {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .results-list {
+      margin-top: 15px;
+      line-height: 1.8;
+      color: #374151;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Can You Guess The City in Uruguay?</h1>
+    <p class="subtitle">
+      Read the hint and try to guess the correct city in Uruguay. See how many you can get right.
+    </p>
+
+    <div class="top-bar">
+      <div id="roundDisplay">Round: 1</div>
+      <div id="scoreDisplay">Score: 0</div>
+    </div>
+
+    <div id="gameSection">
+      <div class="card">
+        <div class="label">Hint</div>
+        <div class="hint" id="hintText"></div>
+      </div>
+
+      <input type="text" id="guessInput" placeholder="Type the city name here" />
+
+      <div class="buttons">
+        <button class="submit-btn" id="submitBtn">Submit Guess</button>
+        <button class="skip-btn" id="skipBtn">Skip</button>
+      </div>
+
+      <div id="messageBox" class="message hidden"></div>
+
+      <div class="buttons" style="margin-top: 15px;">
+        <button class="next-btn hidden" id="nextBtn">Next City</button>
+      </div>
+    </div>
+
+    <div id="endSection" class="hidden">
+      <div class="card">
+        <div class="label">Game Complete</div>
+        <div class="hint" id="finalScoreText"></div>
+        <div class="results-list" id="resultsList"></div>
+      </div>
+      <button class="restart-btn" id="restartBtn">Play Again</button>
+    </div>
+  </div>
+
+  <script>
+    const cityData = [
+      { city: "Montevideo", hint: "The capital and largest city of Uruguay." },
+      { city: "Salto", hint: "A city in northwestern Uruguay known for hot springs." },
+      { city: "Paysandu", hint: "A major city on the Uruguay River near Argentina." },
+      { city: "Maldonado", hint: "Department capital near the famous beach resort Punta del Este." },
+      { city: "Punta del Este", hint: "A very popular coastal resort city." },
+      { city: "Colonia del Sacramento", hint: "Historic city famous for its old quarter and Portuguese heritage." },
+      { city: "Rivera", hint: "Border city paired with Brazil's Santana do Livramento." },
+      { city: "Tacuarembo", hint: "A city in central-northern Uruguay associated with gaucho culture." },
+      { city: "Durazno", hint: "A centrally located city whose name is also a fruit in Spanish." },
+      { city: "Rocha", hint: "Eastern city near beaches, lagoons, and protected natural areas." },
+      { city: "Florida", hint: "A Uruguayan city that shares its name with a U.S. state." },
+      { city: "Mercedes", hint: "Capital of Soriano Department on the Rio Negro." },
+      { city: "Minas", hint: "A city in Lavalleja Department surrounded by hills." },
+      { city: "Treinta y Tres", hint: "Its name means 'Thirty-Three' in Spanish." },
+      { city: "Fray Bentos", hint: "Western city historically known for its meatpacking industry." }
+    ];
+
+    let shuffledCities = [];
+    let currentIndex = 0;
+    let score = 0;
+    let correctCities = [];
+    let roundAnswered = false;
+
+    const roundDisplay = document.getElementById("roundDisplay");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const hintText = document.getElementById("hintText");
+    const guessInput = document.getElementById("guessInput");
+    const submitBtn = document.getElementById("submitBtn");
+    const skipBtn = document.getElementById("skipBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const messageBox = document.getElementById("messageBox");
+    const gameSection = document.getElementById("gameSection");
+    const endSection = document.getElementById("endSection");
+    const finalScoreText = document.getElementById("finalScoreText");
+    const resultsList = document.getElementById("resultsList");
+    const restartBtn = document.getElementById("restartBtn");
+
+    function normalizeText(text) {
+      return text
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startGame() {
+      shuffledCities = shuffleArray(cityData);
+      currentIndex = 0;
+      score = 0;
+      correctCities = [];
+      roundAnswered = false;
+      gameSection.classList.remove("hidden");
+      endSection.classList.add("hidden");
+      loadCity();
+    }
+
+    function loadCity() {
+      const currentCity = shuffledCities[currentIndex];
+      roundDisplay.textContent = "Round: " + (currentIndex + 1) + " / " + shuffledCities.length;
+      scoreDisplay.textContent = "Score: " + score;
+      hintText.textContent = currentCity.hint;
+      guessInput.value = "";
+      guessInput.disabled = false;
+      submitBtn.disabled = false;
+      skipBtn.disabled = false;
+      messageBox.className = "message hidden";
+      messageBox.textContent = "";
+      nextBtn.classList.add("hidden");
+      roundAnswered = false;
+    }
+
+    function showMessage(text, isCorrect) {
+      messageBox.textContent = text;
+      messageBox.className = isCorrect ? "message correct" : "message incorrect";
+      nextBtn.classList.remove("hidden");
+      guessInput.disabled = true;
+      submitBtn.disabled = true;
+      skipBtn.disabled = true;
+      roundAnswered = true;
+    }
+
+    function submitGuess() {
+      if (roundAnswered) return;
+
+      const currentCity = shuffledCities[currentIndex];
+      const userGuess = normalizeText(guessInput.value);
+      const answer = normalizeText(currentCity.city);
+
+      if (!userGuess) {
+        messageBox.textContent = "Please enter a city name before submitting.";
+        messageBox.className = "message incorrect";
+        return;
+      }
+
+      if (userGuess === answer) {
+        score++;
+        correctCities.push(currentCity.city);
+        scoreDisplay.textContent = "Score: " + score;
+        showMessage("Correct! The answer was " + currentCity.city + ".", true);
+      } else {
+        showMessage("Not quite. The correct answer was " + currentCity.city + ".", false);
+      }
+    }
+
+    function skipCity() {
+      if (roundAnswered) return;
+      const currentCity = shuffledCities[currentIndex];
+      showMessage("Skipped. The correct answer was " + currentCity.city + ".", false);
+    }
+
+    function nextCity() {
+      currentIndex++;
+      if (currentIndex < shuffledCities.length) {
+        loadCity();
+      } else {
+        endGame();
+      }
+    }
+
+    function endGame() {
+      gameSection.classList.add("hidden");
+      endSection.classList.remove("hidden");
+      finalScoreText.textContent = "You guessed " + score + " out of " + shuffledCities.length + " cities correctly.";
+
+      if (correctCities.length > 0) {
+        resultsList.innerHTML = "<strong>Cities you got right:</strong><br>" + correctCities.join(", ");
+      } else {
+        resultsList.innerHTML = "<strong>Cities you got right:</strong><br>None this round.";
+      }
+    }
+
+    submitBtn.addEventListener("click", submitGuess);
+    skipBtn.addEventListener("click", skipCity);
+    nextBtn.addEventListener("click", nextCity);
+    restartBtn.addEventListener("click", startGame);
+
+    guessInput.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        submitGuess();
+      }
+    });
+
+    startGame();
+  </script>
+</body>
+</html>

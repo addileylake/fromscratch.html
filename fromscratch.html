@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uruguay</title>
+    <link rel="stylesheet" href="css/fromscratch.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"> </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="fromscratch.html">Uruguay</a></li>
+            </ul>
+        </div>
+    </nav>
+
+<header class="hero">
+    <div class="hero-content">
+        <h1>Uruguay</h1>
+
+        <div class="hero-links">
+            <a href="#places">Places</a>
+            <a href="#friends">Friends</a>
+            <a href="#food">Food</a>
+            <a href="#soccer">Soccer</a>
+            <a href="uruguay-game.html">Game</a>
+        </div>
+    </div>
+</header>
+
+<section id="places" class="places">
+    <h1>Favorite Places</h1>
+
+    <ol class="places-list">
+        <li>
+            <strong>Lomas de Solymar</strong>
+            <ul>
+                <li>Located on the coast</li>
+                <li>Lived there from March - August 2024</li>
+                <li>Close to the city</li>
+            </ul>
+        </li>
+
+        <li>
+            <strong>Paso de los Toros</strong>
+            <ul>
+                <li>Small city in Tacuarembó</li>
+                <li>Lived there from August - October 2024</li>
+                <li>Known for the big cathedral and Toro statue</li>
+            </ul>
+        </li>
+
+        <li>
+            <strong>Florida</strong>
+            <ul>
+                <li>About 2 hours from Montevideo</li>
+                <li>Lived there from October 2024 - February 2025</li>
+                <li>Very sunny and hot during the summer</li>
+            </ul>
+        </li>
+
+        <li>
+            <strong>Malvin</strong>
+            <ul>
+                <li>Wealthy part of the city</li>
+                <li>Lived there from February - June 2025</li>
+                <li>Located on the beach</li>
+            </ul>
+        </li>
+
+        <li>
+            <strong>Treinta y Tres</strong>
+            <ul>
+                <li>Located in the countryside</li>
+                <li>Lived there from June - July 2025</li>
+                <li>Lots of cows and horses</li>
+            </ul>
+        </li>
+    </ol>
+</section>
+
+<section id="friends">
+    <h1 class="friends-title">My Best Friends</h1>
+    <div class="image-section">
+        <img src="assets/img/Lomas.jpg" alt="Friends in Lomas de Solymar">
+        <img src="assets/img/Fernandez.jpg" alt="Friends at the beach">
+        <img src="assets/img/Gabriella.JPG" alt="Gabriella">
+        <img src="assets/img/Central.jpg" alt="Friends in the city center">
+        <img src="assets/img/Yohanna.jpg" alt="Yohanna">
+    </div>
+</section>
+
+<section id="food">
+    <h2 class="food-title">Popular Foods</h2>
+
+    <div class="video-container">
+        <iframe 
+            src="https://www.youtube.com/embed/OmciNrK88JY"
+            title="Top 10 Foods In Uruguay"
+            frameborder="0"
+            allowfullscreen>
+        </iframe>
+    </div>
+</section>
+
+<section id="soccer">
+    <h2 class="food-title">Soccer Lovers</h2>
+
+<p class="soccer-text">
+    Uruguayans love soccer! Their two biggest teams are called Nacional and Peñarol.
+    <br><br>
+    This data shows the success of the Uruguayan soccer team in previous World Cups. 
+</p>
+
+    <div class="tableau-container">
+        <div class='tableauPlaceholder' id='viz1776834516042' style='position: relative'>
+            <noscript>
+                <a href='#'>
+                    <img alt='Dashboard 7 (2)' 
+                    src='https://public.tableau.com/static/images/Ur/Uruguayenmundiales_corea/Dashboard72/1_rss.png' 
+                    style='border: none' />
+                </a>
+            </noscript>
+
+            <object class='tableauViz' style='display:none;'>
+                <param name='host_url' value='https://public.tableau.com/' />
+                <param name='embed_code_version' value='3' />
+                <param name='name' value='Uruguayenmundiales_corea/Dashboard72' />
+                <param name='tabs' value='no' />
+                <param name='toolbar' value='yes' />
+            </object>
+        </div>
+    </div>
+</section>
+
+<script type='text/javascript'>
+    var divElement = document.getElementById('viz1776834516042');
+    var vizElement = divElement.getElementsByTagName('object')[0];
+
+    if (divElement.offsetWidth > 800) {
+        vizElement.style.width = '1000px';
+        vizElement.style.height = '827px';
+    } else if (divElement.offsetWidth > 500) {
+        vizElement.style.width = '100%';
+        vizElement.style.height = (divElement.offsetWidth * 0.75) + 'px';
+    } else {
+        vizElement.style.width = '100%';
+        vizElement.style.height = (divElement.offsetWidth * 1.77) + 'px';
+    }
+
+    var scriptElement = document.createElement('script');
+    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+    vizElement.parentNode.insertBefore(scriptElement, vizElement);
+</script>
+
+
+<section id="game">
+    <h1 class="friends-title">Can You Guess The City in Uruguay?</h1>
+    <div class="center">
+        <a href="uruguay-game.html" class="game-link">
+            Play Guessing Game
+        </a>
+    </div>
+</section>
+
+</body>
+</html>
